@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
-import '../widgets/listing_card.dart';
+
+import '../../data/dummy_ads.dart';
+import '../../domain/ad_model.dart';
+import '../../widgets/ad_card.dart';
+import 'ad_detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,29 +26,10 @@ class _HomeScreenState extends State<HomeScreen> {
     'Servicios rurales',
   ];
 
-  final List<Map<String, String>> listings = [
-    {
-      'title': 'Vacas asturianas',
-      'location': 'Cangas del Narcea, Asturias',
-      'price': 'Consultar',
-      'category': 'Ganadería',
-    },
-    {
-      'title': 'Remolque agrícola',
-      'location': 'Lugo, Galicia',
-      'price': '1.200 €',
-      'category': 'Herramientas y maquinaria',
-    },
-    {
-      'title': 'Plantones de castaño',
-      'location': 'Ponferrada, León',
-      'price': '3 € / unidad',
-      'category': 'Agricultura y huerta',
-    },
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final List<AdModel> ads = dummyAds;
+
     return Scaffold(
       backgroundColor: const Color(0xFFF8F6F0),
       appBar: AppBar(
@@ -66,10 +51,11 @@ class _HomeScreenState extends State<HomeScreen> {
               color: Color(0xFF1F3D2B),
             ),
           ),
+
           const SizedBox(height: 16),
 
           DropdownButtonFormField<String>(
-            value: selectedRegion,
+            initialValue: selectedRegion,
             decoration: const InputDecoration(
               labelText: 'Comunidad / zona',
               border: OutlineInputBorder(),
@@ -87,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 12),
 
           DropdownButtonFormField<String>(
-            value: selectedCategory,
+            initialValue: selectedCategory,
             decoration: const InputDecoration(
               labelText: 'Categoría',
               border: OutlineInputBorder(),
@@ -123,14 +109,26 @@ class _HomeScreenState extends State<HomeScreen> {
 
           const SizedBox(height: 12),
 
-          ...listings.map((listing) {
-            return ListingCard(
-              title: listing['title']!,
-              location: listing['location']!,
-              price: listing['price']!,
-              category: listing['category']!,
-            );
-          }),
+          if (ads.isEmpty)
+            const Padding(
+              padding: EdgeInsets.only(top: 24),
+              child: Text(
+                'Todavía no hay anuncios publicados.',
+                style: TextStyle(color: Colors.grey),
+              ),
+            )
+          else
+            ...ads.map((ad) {
+              return AdCard(
+                ad: ad,
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => AdDetailScreen(ad: ad)),
+                  );
+                },
+              );
+            }),
         ],
       ),
     );

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'package:rural_norte/screens/home_screen.dart';
-import 'package:rural_norte/screens/favorites_screen.dart';
-import 'package:rural_norte/screens/publish_screen.dart';
-import 'package:rural_norte/screens/chats_screen.dart';
-import 'package:rural_norte/profile_screen.dart';
+import 'package:rural_norte/features/ads/presentation/screens/home_screen.dart';
+import 'package:rural_norte/features/favorites/presentation/screens/favorites_screen.dart';
+import 'package:rural_norte/features/ads/presentation/screens/publish_screen.dart';
+import 'package:rural_norte/features/chat/presentation/screens/chats_screen.dart';
+import 'package:rural_norte/features/profile/presentation/screens/profile_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
